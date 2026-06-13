@@ -1,0 +1,166 @@
+/* Excel風グリッドのスタイル定義
+ * 配色・寸法はGoogle Sheets / Excelの標準UIに近づけている。
+ * デフォルト行高21px・列幅100pxはGoogle Sheetsの標準値に合わせている。
+ */
+
+:root {
+  --grid-header-bg: #f8f9fa;
+  --grid-header-fg: #5f6368;
+  --grid-border: #e0e0e0;
+  --grid-header-border: #c0c0c0;
+  --grid-cell-bg: #ffffff;
+  --grid-active-border: #1a73e8;
+  --grid-selection-bg: rgba(26, 115, 232, 0.08);
+  --grid-selection-border: #1a73e8;
+  --grid-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --grid-header-size: 13px;
+  --grid-cell-size: 13px;
+  --row-header-width: 46px;
+}
+
+.grid-container {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  position: relative;
+  font-family: var(--grid-font);
+  user-select: none;
+  outline: none;
+  background: var(--grid-cell-bg);
+}
+
+.grid-table {
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.grid-corner,
+.grid-col-header,
+.grid-row-header {
+  background: var(--grid-header-bg);
+  color: var(--grid-header-fg);
+  font-size: var(--grid-header-size);
+  font-weight: 400;
+  text-align: center;
+  border: 1px solid var(--grid-header-border);
+  position: sticky;
+  white-space: nowrap;
+}
+
+.grid-corner {
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: var(--row-header-width);
+  min-width: var(--row-header-width);
+}
+
+.grid-col-header {
+  top: 0;
+  z-index: 2;
+  height: 21px;
+}
+
+.grid-row-header {
+  left: 0;
+  z-index: 2;
+  width: var(--row-header-width);
+  min-width: var(--row-header-width);
+}
+
+.grid-cell {
+  border: 1px solid var(--grid-border);
+  font-size: var(--grid-cell-size);
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--grid-cell-bg);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.grid-cell.is-active {
+  outline: 2px solid var(--grid-active-border);
+  outline-offset: -1px;
+  z-index: 1;
+}
+
+.grid-cell.is-selected {
+  background: var(--grid-selection-bg);
+}
+
+.grid-cell.is-frozen-row {
+  position: sticky;
+}
+
+.grid-cell.is-frozen-col {
+  position: sticky;
+}
+
+.grid-cell-input {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--grid-active-border);
+  outline: none;
+  padding: 0 4px;
+  font-size: var(--grid-cell-size);
+  font-family: var(--grid-font);
+  z-index: 5;
+  box-sizing: border-box;
+}
+
+.grid-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--grid-header-fg);
+  border-top: 1px solid var(--grid-border);
+  font-family: var(--grid-font);
+  background: var(--grid-header-bg);
+}
+
+.app-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--grid-border);
+  font-family: var(--grid-font);
+  font-size: 13px;
+}
+
+.app-toolbar button {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: 1px solid var(--grid-header-border);
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.app-toolbar button:hover {
+  background: var(--grid-header-bg);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+.app-grid-area {
+  flex: 1;
+  min-height: 0;
+}
+
+.app-message {
+  padding: 24px;
+  font-family: var(--grid-font);
+  font-size: 14px;
+  color: var(--grid-header-fg);
+}
